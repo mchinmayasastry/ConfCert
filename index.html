@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ConfCert-Web3</title>
+
+  <!-- Web3.js -->
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; font-family: Inter, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #020617);
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app {
+      width: 960px;
+      max-width: 96%;
+      background: #020617;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    header button {
+      background: linear-gradient(135deg, #6366f1, #22c55e);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .account {
+      font-size: 12px;
+      margin-top: 6px;
+      color: #93c5fd;
+      word-break: break-all;
+    }
+
+    .tabs {
+      display: flex;
+      margin-top: 20px;
+      gap: 10px;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #020617;
+      border: 1px solid #1e293b;
+      font-weight: 500;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, #2563eb, #22c55e);
+      border: none;
+    }
+
+    .panel {
+      display: none;
+      margin-top: 20px;
+      background: #020617;
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid #1e293b;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    label {
+      font-size: 13px;
+      margin-top: 12px;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: none;
+      background: #020617;
+      border: 1px solid #1e293b;
+      color: white;
+    }
+
+    button.action {
+      margin-top: 16px;
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #22c55e, #2563eb);
+      color: white;
+      font-weight: 600;
+    }
+
+    .result {
+      margin-top: 14px;
+      padding: 12px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    a { color: #60a5fa; }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 16px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header>
+    <div>
+      <h1>🎓 ConfCert-Web3</h1>
+      <div class="account" id="account">Wallet not connected</div>
+    </div>
+    <button onclick="connectWallet()">Connect Wallet</button>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('issue')">Coordinator Panel</div>
+    <div class="tab" onclick="switchTab('verify')">Verification Portal</div>
+  </div>
+
+  <!-- COORDINATOR PANEL -->
+  <div class="panel active" id="issue">
+    <h3>Issue Certificate</h3>
+
+    <label>Student Name</label>
+    <input id="studentName" placeholder=" ">
+
+    <label>IPFS CID (after upload)</label>
+    <input id="ipfsCID" placeholder="Qm...">
+
+    <button class="action" onclick="issueCertificate()">Issue Certificate</button>
+
+    <div class="result" id="issueResult"></div>
+  </div>
+
+  <!-- VERIFICATION PANEL -->
+  <div class="panel" id="verify">
+    <h3>Verify Certificate</h3>
+
+    <label>Certificate ID</label>
+    <input id="certId" type="number" placeholder="1001">
+
+    <button class="action" onclick="verifyCertificate()">Verify</button>
+
+    <div class="result" id="verifyResult"></div>
+  </div>
+
+  <footer>
+    Immutable • IPFS-Backed • Blockchain-Verified
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
